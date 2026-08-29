@@ -116,6 +116,15 @@ resolve_signing() {
 
 # --- build ---------------------------------------------------------------
 
+copy_assets() {
+  if [ ! -d assets ] || [ -z "$(ls -A assets 2>/dev/null)" ]; then
+    return 0
+  fi
+  cp -R assets/. "$APPDIR/" || return 1
+  rm -f "$APPDIR/.DS_Store"
+  return 0
+}
+
 build() {
   rm -rf "$APPDIR"
   mkdir -p "$APPDIR"
@@ -136,7 +145,7 @@ build() {
     src/main.m || return 1
 
   cp Info.plist "$APPDIR/Info.plist"
-  cp src/vertex.glsl src/fragment.glsl "$APPDIR/"
+  copy_assets || return 1
   /usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier $BUNDLE_ID" "$APPDIR/Info.plist" >/dev/null
 
   if [ "$IOS_TARGET" = "device" ]; then
