@@ -60,6 +60,8 @@ static GLuint load_shader(GLenum type, NSString *name)
         return nil;
     }
 
+    self.contentScaleFactor = [UIScreen mainScreen].nativeScale;
+
     CAEAGLLayer *layer = (CAEAGLLayer *)self.layer;
     layer.opaque = YES;
     layer.drawableProperties = @{
